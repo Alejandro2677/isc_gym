@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0A0B0A;
+  --color-panel: #111311;
+  --color-panel-2: #0F110F;
+  --color-line: #1E221E;
+  --color-neon: #2EF08A;
+  --color-neon-soft: #7BFFB6;
+  --color-forest: #06130B;
+  --color-cream: #ECE9DF;
+  --color-bone: #F2F2EE;
+  --color-muted: #A9ADA6;
+  --color-dim: #8E938C;
+  --color-heat: #FFB45C;
+
+  --font-display: "Anton", "Impact", sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --animate-marquee: marquee 28s linear infinite;
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { @apply bg-ink text-bone font-sans antialiased; }
+
+@layer components {
+  .container-isc { @apply mx-auto w-full max-w-[1240px] px-6; }
+  .eyebrow { @apply font-mono text-sm tracking-[0.15em] text-neon uppercase; }
+  .h-display { @apply font-display font-normal uppercase leading-none; }
+  .btn-neon { @apply inline-flex items-center justify-center rounded-full bg-neon px-7 py-4 font-bold text-forest transition hover:bg-neon-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon; }
+  .btn-ghost { @apply inline-flex items-center justify-center rounded-full border-[1.5px] border-[#3A403A] px-7 py-4 font-semibold text-bone transition hover:border-neon hover:text-neon; }
+  .card { @apply rounded-[20px] border border-line bg-panel p-8; }
+  .ph { background: repeating-linear-gradient(135deg, #141614 0 14px, #101210 14px 28px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-marquee { animation: none; }
+}
